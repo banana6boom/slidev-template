@@ -20,17 +20,14 @@ pnpm slides 01-demo   # http://localhost:3030
 Порт 3030 занят (например, второй презентацией)? Slidev возьмёт следующий
 свободный — фактический адрес смотрите в баннере запуска.
 
-Если pnpm не установлен, поставьте его напрямую:
+В WSL выберите Node.js из `.nvmrc` и включите pnpm через Corepack.
+Версия pnpm закреплена в `package.json`.
 
 ```bash
-npm install -g pnpm
+nvm use
+corepack enable pnpm
+pnpm --version  # 12.31.0
 ```
-
-Corepack (`corepack enable`) тоже подойдёт и возьмёт версию pnpm из
-`package.json`, но работает не везде: на Node 25+ он не входит в поставку,
-а на Node 22.13–22.x падает ошибкой «Cannot find matching keyid» —
-там сначала нужен `npm install -g corepack@latest`. С версией Node
-из `.nvmrc` таких хлопот нет.
 
 Установка через `npm install` или `yarn` не подойдёт: проект завязан на
 pnpm-workspace и остановится с ошибкой (npm — не сразу, а после того как

@@ -40,6 +40,8 @@ if [ "${INSTALL_NODE:-false}" = "true" ]; then
   source "$NVM_DIR/nvm.sh"
   nvm install "$VERSION"
   nvm alias default "$VERSION"
+  nvm use "$VERSION" || exit 1
+  corepack enable pnpm || exit 1
   set -euo pipefail
   ok "Node.js $VERSION installed"
 fi
